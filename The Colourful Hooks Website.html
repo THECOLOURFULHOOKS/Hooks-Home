@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Colourful Hooks — Handmade Crochet</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean readable sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            sand: '#F2EBE1',
+            card: '#FFFDF9',
+            espresso: '#3B2820',
+            muted: '#7A675E',
+            maroon: '#7A1F4B',
+            sage: '#6E8570',
+            gold: '#C49A5A',
+            line: '#E8DED2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth feel */
+    body {
+      background-color: #EFE8DE;
+      color: #3B2820;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth multi-page transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    .page-view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Soft, custom rounded dropdowns (replaces harsh default boxes) */
+    .soft-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: #FAF6F0;
+      border: 1px solid #E2D6C8;
+      border-radius: 16px;
+      padding: 13px 42px 13px 16px;
+      font-size: 14px;
+      color: #3B2820;
+      width: 100%;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237A675E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+    .soft-select:focus {
+      outline: none;
+      background-color: #FFFDF9;
+      border-color: #7A1F4B;
+      box-shadow: 0 0 0 3px rgba(122, 31, 75, 0.08);
+    }
+
+    /* Soft rounded text inputs */
+    .soft-input {
+      background-color: #FAF6F0;
+      border: 1px solid #E2D6C8;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #3B2820;
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .soft-input:focus {
+      outline: none;
+      background-color: #FFFDF9;
+      border-color: #7A1F4B;
+      box-shadow: 0 0 0 3px rgba(122, 31, 75, 0.08);
+    }
+
+    /* Subtle scrollbar hiding for clean mobile look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+
+  <!-- Embedded editable site data: updated automatically when exporting a new index.html -->
+  <script id="site-data" type="application/json">
+  {
+    "brandName": "The Colourful Hooks",
+    "location": "Thane West, Maharashtra",
+    "instagramHandle": "thecolourfulhooks",
+    "adminPasscode": "hooks2027",
+    "home": {
+      "eyebrow": "Handmade with care · Thane West",
+      "headline": "Soft stitches for warm homes",
+      "intro": "Welcome to The Colourful Hooks. We craft small-batch crochet torans, home accents, and thoughtful handmade gifts—made slowly, by hand, right here in Thane West.",
+      "primaryBtn": "Follow on Instagram",
+      "secondaryBtn": "See our work",
+      "highlightTitle": "A calm little craft corner",
+      "highlightText": "Every piece is crocheted to order in colors that suit your space. Whether you're just browsing or looking for something custom, we're happy you're here."
+    },
+    "creations": {
+      "title": "Our Creations",
+      "subtitle": "A few pieces we love making. Each one can be customized in your favorite colors and sizes."
+    },
+    "enquire": {
+      "title": "Say Hello",
+      "subtitle": "Interested in a piece or a custom color? Share a few details below and we'll open Instagram DM with your message ready to send.",
+      "note": "We reply personally on Instagram and ship from Thane West across India."
+    },
+    "about": {
+      "title": "Our Story",
+      "paragraph1": "The Colourful Hooks started as a quiet evening hobby—turning simple balls of yarn into pieces that make doorways and living spaces feel welcoming.",
+      "paragraph2": "Every order is packed carefully inside a protective bag with our logo sticker and a handwritten thank-you note.",
+      "paragraph3": "Thank you for supporting a small, home-based handmade business.",
+      "footerCopy": "© 2027 The Colourful Hooks"
+    },
+    "products": [
+      {
+        "id": "p1",
+        "name": "Pearl & Maroon Crochet Toran",
+        "category": "Door Torans",
+        "price": "Custom quote",
+        "description": "Handcrafted white and maroon ring toran finished with delicate pearl tassels.",
+        "image": "https://placehold.co/600x480/F2EBE1/7A1F4B?text=Crochet+Toran"
+      },
+      {
+        "id": "p2",
+        "name": "Floral Crochet Coaster Set",
+        "category": "Table Accents",
+        "price": "Set of 4",
+        "description": "Soft, washable coasters in earthy cream, sage, and muted maroon shades.",
+        "image": "https://placehold.co/600x480/E8EFE8/3B2820?text=Floral+Coasters"
+      },
+      {
+        "id": "p3",
+        "name": "Mini Crochet Gift Charm",
+        "category": "Gifting",
+        "price": "Made to order",
+        "description": "Cute small-batch charms perfect for return gifts, bags, or keys.",
+        "image": "https://placehold.co/600x480/F7ECE8/7A1F4B?text=Gift+Charms"
+      }
+    ],
+    "colorOptions": [
+      "Cream & Maroon",
+      "Pastel Pink & White",
+      "Sage Green & Cream",
+      "Mustard Gold & Brown",
+      "Custom color (I'll share a photo)"
+    ],
+    "sizeOptions": [
+      "Standard Door (3 ft)",
+      "Wide Door (3.5 - 4 ft)",
+      "Small / Mini",
+      "Not sure yet (help me pick)"
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen flex justify-center sm:py-6">
+
+  <!-- Mobile-first centered app shell -->
+  <div class="w-full max-w-[440px] min-h-screen sm:min-h-[820px] bg-cream sm:rounded-[36px] sm:shadow-[0_20px_60px_rgba(59,40,32,0.12)] sm:border sm:border-line/80 flex flex-col relative overflow-x-hidden">
+
+    <!-- Calm Top Header -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-line/60 px-5 py-3.5 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <!-- Minimal Inline SVG Yarn Hook Logo -->
+        <span class="w-9 h-9 rounded-full bg-sand border border-line flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A1F4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M5.5 14.5c3-4 9-5.5 13-3.5"></path>
+            <path d="M6.5 9c3.5 1.5 8 4 11 8"></path>
+            <path d="M16 4l4 4"></path>
+          </svg>
+        </span>
+        <div>
+          <span id="hdr-brand" class="font-serif text-lg font-semibold leading-none tracking-wide block text-espresso">The Colourful Hooks</span>
+          <span id="hdr-loc" class="text-[11px] text-muted tracking-wide">Thane West, Maharashtra</span>
+        </div>
+      </button>
+
+      <!-- Follow Profile Button (Opens Instagram Profile, NOT DM) -->
+      <a id="hdr-follow-link" href="https://instagram.com/thecolourfulhooks" target="_blank" rel="noopener"
+         class="px-3.5 py-1.5 rounded-full bg-sand hover:bg-line/70 border border-line text-[12px] font-medium text-espresso transition flex items-center gap-1.5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+        </svg>
+        <span>Follow</span>
+      </a>
+    </header>
+
+    <!-- Main Page Content Area -->
+    <main class="flex-1 px-5 pt-6 pb-24">
+
+      <!-- ==================== PAGE: HOME ==================== -->
+      <section id="page-home" class="page-view active visible space-y-6">
+        <div class="text-center pt-2 space-y-3">
+          <p id="home-eyebrow" class="text-[11px] uppercase tracking-[0.18em] text-muted"></p>
+          <h1 id="home-headline" class="font-serif text-[38px] leading-[1.1] font-semibold text-espresso"></h1>
+          <p id="home-intro" class="text-[14.5px] leading-relaxed text-muted max-w-[340px] mx-auto"></p>
+        </div>
+
+        <!-- Soft Hero Card -->
+        <div class="bg-card rounded-[28px] p-3 border border-line/80 shadow-[0_8px_24px_rgba(59,40,32,0.04)]">
+          <div class="rounded-[20px] overflow-hidden bg-sand aspect-[4/3]">
+            <img id="home-hero-img"
+                 src="https://placehold.co/600x450/F2EBE1/7A1F4B?text=Handmade+Crochet"
+                 onerror="this.src='https://placehold.co/600x450/F2EBE1/7A1F4B?text=The+Colourful+Hooks'"
+                 alt="Handmade crochet piece"
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="pt-4 pb-2 px-2 flex flex-col gap-2.5">
+            <!-- Goes to Instagram PROFILE (not DM) -->
+            <a id="home-follow-btn" href="https://instagram.com/thecolourfulhooks" target="_blank" rel="noopener"
+               class="w-full py-3.5 rounded-full bg-espresso hover:bg-maroon text-cream text-[14px] font-medium transition flex items-center justify-center gap-2 shadow-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+              </svg>
+              <span id="home-primary-btn-text">Follow on Instagram</span>
+            </a>
+
+            <button onclick="navigate('creations')"
+                    class="w-full py-3 rounded-full bg-sand/80 hover:bg-sand text-espresso text-[14px] font-medium transition border border-line/80">
+              <span id="home-secondary-btn-text">See our work</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gentle Brand Note -->
+        <div class="bg-sand/55 rounded-[24px] p-5 border border-line/60 text-center space-y-2">
+          <h2 id="home-highlight-title" class="font-serif text-[23px] font-semibold text-espresso"></h2>
+          <p id="home-highlight-text" class="text-[13.5px] leading-relaxed text-muted"></p>
+          <button onclick="navigate('enquire')" class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-maroon hover:underline underline-offset-4">
+            Have a question? Say hello
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Simple 2-item preview strip -->
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-serif text-[21px] font-semibold text-espresso">From our studio</h3>
+            <button onclick="navigate('creations')" class="text-[12.5px] text-muted hover:text-espresso transition">View all</button>
+          </div>
+          <div id="home-preview-grid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: CREATIONS ==================== -->
+      <section id="page-creations" class="page-view space-y-5">
+        <div class="text-center space-y-1.5 pt-1">
+          <h1 id="creations-title" class="font-serif text-[34px] font-semibold text-espresso leading-tight"></h1>
+          <p id="creations-subtitle" class="text-[13.5px] text-muted max-w-[320px] mx-auto leading-relaxed"></p>
+        </div>
+
+        <div id="creations-list" class="space-y-4"></div>
+
+        <div class="text-center pt-2 pb-1">
+          <p class="text-[13px] text-muted mb-2.5">See more photos and reels on our Instagram page.</p>
+          <a id="creations-ig-link" href="https://instagram.com/thecolourfulhooks" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sand border border-line text-[13px] font-medium text-espresso hover:bg-line/60 transition">
+            Visit Instagram Profile
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE: ENQUIRE ==================== -->
+      <section id="page-enquire" class="page-view space-y-5">
+        <div class="text-center space-y-1.5 pt-1">
+          <h1 id="enquire-title" class="font-serif text-[34px] font-semibold text-espresso leading-tight"></h1>
+          <p id="enquire-subtitle" class="text-[13.5px] text-muted max-w-[330px] mx-auto leading-relaxed"></p>
+        </div>
+
+        <form id="enquiry-form" onsubmit="handleEnquirySubmit(event)"
+              class="bg-card rounded-[28px] p-5 border border-line/80 shadow-[0_8px_24px_rgba(59,40,32,0.04)] space-y-4">
+
+          <!-- Soft rounded dropdown: Piece -->
+          <div class="space-y-1.5">
+            <label for="enq-piece" class="text-[12.5px] font-medium text-espresso pl-1 block">What catches your eye?</label>
+            <select id="enq-piece" class="soft-select"></select>
+          </div>
+
+          <!-- Soft rounded dropdown: Color -->
+          <div class="space-y-1.5">
+            <label for="enq-color" class="text-[12.5px] font-medium text-espresso pl-1 block">Preferred color</label>
+            <select id="enq-color" class="soft-select"></select>
+          </div>
+
+          <!-- Soft rounded dropdown: Size -->
+          <div class="space-y-1.5">
+            <label for="enq-size" class="text-[12.5px] font-medium text-espresso pl-1 block">Size</label>
+            <select id="enq-size" class="soft-select"></select>
+          </div>
+
+          <!-- Optional Name / Note -->
+          <div class="space-y-1.5">
+            <label for="enq-name" class="text-[12.5px] font-medium text-espresso pl-1 block">Your name <span class="text-muted font-normal">(optional)</span></label>
+            <input id="enq-name" type="text" placeholder="e.g., Riya" class="soft-input" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="enq-note" class="text-[12.5px] font-medium text-espresso pl-1 block">Anything else? <span class="text-muted font-normal">(optional)</span></label>
+            <textarea id="enq-note" rows="2" placeholder="Delivery city, gifting date, or custom idea..." class="soft-input resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+                  class="w-full py-3.5 rounded-full bg-espresso hover:bg-maroon text-cream text-[14px] font-medium transition shadow-sm mt-1">
+            Copy Message & Open Instagram DM
+          </button>
+
+          <p id="enquire-note" class="text-[12px] text-center text-muted leading-relaxed pt-1"></p>
+        </form>
+      </section>
+
+      <!-- ==================== PAGE: ABOUT ==================== -->
+      <section id="page-about" class="page-view space-y-5">
+        <div class="text-center space-y-1.5 pt-1">
+          <h1 id="about-title" class="font-serif text-[34px] font-semibold text-espresso leading-tight"></h1>
+          <p class="text-[12px] uppercase tracking-[0.16em] text-muted" id="about-loc"></p>
+        </div>
+
+        <div class="bg-card rounded-[28px] p-6 border border-line/80 shadow-[0_8px_24px_rgba(59,40,32,0.04)] space-y-4 text-[14.5px] leading-relaxed text-muted">
+          <p id="about-p1"></p>
+          <p id="about-p2"></p>
+          <p id="about-p3" class="text-espresso font-medium font-serif text-[20px] italic pt-1"></p>
+        </div>
+
+        <!-- Gentle Social Card -->
+        <div class="bg-sand/60 rounded-[24px] p-5 border border-line/60 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[13.5px] font-semibold text-espresso">Come say hi on Instagram</p>
+            <p id="about-handle-display" class="text-[12.5px] text-muted">@thecolourfulhooks</p>
+          </div>
+          <a id="about-ig-link" href="https://instagram.com/thecolourfulhooks" target="_blank" rel="noopener"
+             class="px-4 py-2 rounded-full bg-espresso text-cream text-[12.5px] font-medium hover:bg-maroon transition shrink-0">
+            Follow
+          </a>
+        </div>
+
+        <!-- Discreet Hidden Admin Trigger: Tap copyright text 5 times quickly (or press Ctrl+Shift+A) -->
+        <div class="text-center pt-6 pb-2">
+          <button type="button" id="secret-admin-trigger" onclick="handleSecretTap()"
+                  class="text-[12px] text-muted/70 hover:text-muted transition select-none cursor-default">
+            <span id="about-footer-copy">© 2027 The Colourful Hooks</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Soft Floating Bottom Navigation -->
+    <nav class="fixed sm:sticky bottom-3 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto z-30 w-[calc(100%-32px)] max-w-[408px] sm:mx-auto mb-0 sm:mb-3 bg-card/95 backdrop-blur-md border border-line rounded-full px-2 py-1.5 shadow-[0_10px_30px_rgba(59,40,32,0.10)] flex items-center justify-between">
+      <button onclick="navigate('home')" data-nav="home" class="nav-btn flex-1 py-2 rounded-full text-[12px] font-medium transition text-espresso bg-sand">Home</button>
+      <button onclick="navigate('creations')" data-nav="creations" class="nav-btn flex-1 py-2 rounded-full text-[12px] font-medium transition text-muted">Creations</button>
+      <button onclick="navigate('enquire')" data-nav="enquire" class="nav-btn flex-1 py-2 rounded-full text-[12px] font-medium transition text-muted">Enquire</button>
+      <button onclick="navigate('about')" data-nav="about" class="nav-btn flex-1 py-2 rounded-full text-[12px] font-medium transition text-muted">About</button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] bg-espresso text-cream text-[13px] px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-[-8px] whitespace-nowrap">
+    Saved!
+  </div>
+
+  <!-- ==================== HIDDEN ADMIN PASSCODE MODAL ==================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 bg-espresso/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-card w-full max-w-[340px] rounded-[28px] p-6 border border-line shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-[26px] font-semibold text-espresso">Studio Access</h2>
+        <button onclick="closeAdminAuth()" class="w-8 h-8 rounded-full bg-sand text-muted flex items-center justify-center text-sm">&times;</button>
+      </div>
+      <p class="text-[13px] text-muted">Enter your passcode to update page text and creations.</p>
+      <input id="admin-pass-input" type="password" placeholder="Passcode" class="soft-input" onkeydown="if(event.key==='Enter') verifyAdminPass()" />
+      <p id="admin-auth-error" class="text-[12px] text-maroon hidden">Incorrect passcode. Try again.</p>
+      <button onclick="verifyAdminPass()" class="w-full py-3 rounded-full bg-espresso text-cream text-[14px] font-medium hover:bg-maroon transition">Unlock</button>
+    </div>
+  </div>
+
+  <!-- ==================== CLEAN & EASY ADMIN PANEL ==================== -->
+  <div id="admin-panel" class="fixed inset-0 z-50 bg-cream hidden flex-col">
+    <!-- Admin Header -->
+    <div class="bg-card border-b border-line px-5 py-3.5 flex items-center justify-between max-w-[540px] w-full mx-auto">
+      <div>
+        <h2 class="font-serif text-[24px] font-semibold text-espresso leading-none">Studio Editor</h2>
+        <p class="text-[11.5px] text-muted mt-0.5">Edit easily & export for GitHub</p>
+      </div>
+      <button onclick="closeAdminPanel()" class="px-4 py-1.5 rounded-full bg-sand border border-line text-[12.5px] font-medium text-espresso">Done</button>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="bg-cream border-b border-line/70 px-4 py-2.5 max-w-[540px] w-full mx-auto">
+      <div class="flex bg-sand rounded-full p-1 gap-1">
+        <button onclick="switchAdminTab('text')" data-atab="text" class="atab-btn flex-1 py-1.5 rounded-full text-[12.5px] font-medium bg-card text-espresso shadow-sm transition">Page Text</button>
+        <button onclick="switchAdminTab('products')" data-atab="products" class="atab-btn flex-1 py-1.5 rounded-full text-[12.5px] font-medium text-muted transition">Creations</button>
+        <button onclick="switchAdminTab('settings')" data-atab="settings" class="atab-btn flex-1 py-1.5 rounded-full text-[12.5px] font-medium text-muted transition">Settings & Save</button>
+      </div>
+    </div>
+
+    <!-- Admin Body -->
+    <div class="flex-1 overflow-y-auto px-5 py-5 max-w-[540px] w-full mx-auto space-y-5 pb-28">
+
+      <!-- Tab 1: Page Text (Clean Accordion Cards) -->
+      <div id="atab-text" class="space-y-4">
+        <div class="bg-card rounded-[22px] p-4 border border-line space-y-3">
+          <h3 class="font-serif text-[20px] font-semibold text-espresso">Home Page</h3>
+          <input id="ed-home-eyebrow" class="soft-input" placeholder="Small top label" />
+          <input id="ed-home-headline" class="soft-input" placeholder="Main headline" />
+          <textarea id="ed-home-intro" rows="3" class="soft-input resize-none" placeholder="Short welcome message"></textarea>
+          <input id="ed-home-highlight-title" class="soft-input" placeholder="Second card title" />
+          <textarea id="ed-home-highlight-text" rows="2" class="soft-input resize-none" placeholder="Second card text"></textarea>
+        </div>
+
+        <div class="bg-card rounded-[22px] p-4 border border-line space-y-3">
+          <h3 class="font-serif text-[20px] font-semibold text-espresso">Creations & Enquire</h3>
+          <input id="ed-creations-title" class="soft-input" placeholder="Creations title" />
+          <input id="ed-creations-subtitle" class="soft-input" placeholder="Creations subtitle" />
+          <input id="ed-enquire-title" class="soft-input" placeholder="Enquire title" />
+          <textarea id="ed-enquire-subtitle" rows="2" class="soft-input resize-none" placeholder="Enquire subtitle"></textarea>
+          <input id="ed-enquire-note" class="soft-input" placeholder="Small note under button" />
+        </div>
+
+        <div class="bg-card rounded-[22px] p-4 border border-line space-y-3">
+          <h3 class="font-serif text-[20px] font-semibold text-espresso">About Page</h3>
+          <input id="ed-about-title" class="soft-input" placeholder="About title" />
+          <textarea id="ed-about-p1" rows="2" class="soft-input resize-none" placeholder="Paragraph 1"></textarea>
+          <textarea id="ed-about-p2" rows="2" class="soft-input resize-none" placeholder="Paragraph 2"></textarea>
+          <input id="ed-about-p3" class="soft-input" placeholder="Closing line" />
+        </div>
+
+        <button onclick="saveTextEdits()" class="w-full py-3 rounded-full bg-espresso text-cream text-[14px] font-medium hover:bg-maroon transition">
+          Apply Text Changes
+        </button>
+      </div>
+
+      <!-- Tab 2: Creations -->
+      <div id="atab-products" class="hidden space-y-4">
+        <button onclick="addNewProduct()" class="w-full py-3 rounded-full bg-sand border border-line text-espresso text-[13.5px] font-medium hover:bg-line/70 transition">
+          + Add New Creation
+        </button>
+        <div id="admin-products-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Tab 3: Settings & Export -->
+      <div id="atab-settings" class="hidden space-y-4">
+        <div class="bg-card rounded-[22px] p-5 border border-line space-y-3">
+          <h3 class="font-serif text-[20px] font-semibold text-espresso">Brand & Instagram</h3>
+          <div>
+            <label class="text-[12px] text-muted pl-1 block mb-1">Brand Name</label>
+            <input id="ed-brand" class="soft-input" />
+          </div>
+          <div>
+            <label class="text-[12px] text-muted pl-1 block mb-1">Location</label>
+            <input id="ed-location" class="soft-input" />
+          </div>
+          <div>
+            <label class="text-[12px] text-muted pl-1 block mb-1">Instagram Handle (without @)</label>
+            <input id="ed-handle" class="soft-input" />
+          </div>
+          <div>
+            <label class="text-[12px] text-muted pl-1 block mb-1">Admin Passcode</label>
+            <input id="ed-passcode" class="soft-input" />
+          </div>
+          <button onclick="saveSettingsEdits()" class="w-full py-2.5 rounded-full bg-sand border border-line text-espresso text-[13.5px] font-medium mt-1">
+            Apply Settings
+          </button>
+        </div>
+
+        <div class="bg-card rounded-[22px] p-5 border border-maroon/25 space-y-3">
+          <h3 class="font-serif text-[21px] font-semibold text-espresso">Publish to GitHub</h3>
+          <p class="text-[13px] text-muted leading-relaxed">
+            Download a fresh copy of <strong>index.html</strong> with all your edits saved inside. Simply replace the file in your GitHub repository.
+          </p>
+          <button onclick="exportUpdatedHTML()" class="w-full py-3.5 rounded-full bg-espresso hover:bg-maroon text-cream text-[14px] font-medium transition shadow-sm">
+            Download Updated index.html
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    let siteData = {};
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    // Load data from embedded JSON script tag
+    function loadSiteData() {
+      try {
+        const raw = document.getElementById('site-data').textContent.trim();
+        siteData = JSON.parse(raw);
+      } catch (e) {
+        console.error('Could not parse site data:', e);
+      }
+    }
+
+    // Show soft toast message (no alert())
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-8px]');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Smooth multi-page navigation
+    function navigate(pageId) {
+      const pages = document.querySelectorAll('.page-view');
+      pages.forEach(p => {
+        p.classList.remove('visible');
+        setTimeout(() => p.classList.remove('active'), 200);
+      });
+
+      setTimeout(() => {
+        const target = document.getElementById('page-' + pageId);
+        if (target) {
+          target.classList.add('active');
+          requestAnimationFrame(() => target.classList.add('visible'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 210);
+
+      // Update bottom nav active state
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-sand', 'text-espresso');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-sand', 'text-espresso');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
+
+    // Render all text, links, products, and dropdowns
+    function renderSite() {
+      const cleanHandle = (siteData.instagramHandle || 'thecolourfulhooks').replace('@', '').trim();
+      const igProfileUrl = `https://instagram.com/${cleanHandle}`;
+
+      // Header & Instagram profile links (Follow -> Profile, NOT DM)
+      document.getElementById('hdr-brand').textContent = siteData.brandName;
+      document.getElementById('hdr-loc').textContent = siteData.location;
+      document.getElementById('hdr-follow-link').href = igProfileUrl;
+      document.getElementById('home-follow-btn').href = igProfileUrl;
+      document.getElementById('creations-ig-link').href = igProfileUrl;
+      document.getElementById('about-ig-link').href = igProfileUrl;
+      document.getElementById('about-handle-display').textContent = '@' + cleanHandle;
+      document.title = `${siteData.brandName} — Handmade Crochet`;
+
+      // Home
+      document.getElementById('home-eyebrow').textContent = siteData.home.eyebrow;
+      document.getElementById('home-headline').textContent = siteData.home.headline;
+      document.getElementById('home-intro').textContent = siteData.home.intro;
+      document.getElementById('home-primary-btn-text').textContent = siteData.home.primaryBtn;
+      document.getElementById('home-secondary-btn-text').textContent = siteData.home.secondaryBtn;
+      document.getElementById('home-highlight-title').textContent = siteData.home.highlightTitle;
+      document.getElementById('home-highlight-text').textContent = siteData.home.highlightText;
+      if (siteData.products.length > 0 && siteData.products[0].image) {
+        document.getElementById('home-hero-img').src = siteData.products[0].image;
+      }
+
+      // Home 2-card preview
+      const previewGrid = document.getElementById('home-preview-grid');
+      previewGrid.innerHTML = '';
+      siteData.products.slice(0, 2).forEach(item => {
+        const card = document.createElement('button');
+        card.onclick = () => navigate('creations');
+        card.className = 'text-left bg-card rounded-[20px] p-2 border border-line/80 transition hover:shadow-sm';
+        card.innerHTML = `
+          <div class="rounded-[14px] overflow-hidden bg-sand aspect-square mb-2">
+            <img src="${item.image}" onerror="this.src='https://placehold.co/400x400/F2EBE1/7A1F4B?text=Crochet'" alt="${item.name}" class="w-full h-full object-cover" />
+          </div>
+          <p class="text-[12.5px] font-medium text-espresso truncate px-1">${item.name}</p>
+          <p class="text-[11px] text-muted px-1 pb-0.5">${item.price}</p>
+        `;
+        previewGrid.appendChild(card);
+      });
+
+      // Creations Page
+      document.getElementById('creations-title').textContent = siteData.creations.title;
+      document.getElementById('creations-subtitle').textContent = siteData.creations.subtitle;
+      const list = document.getElementById('creations-list');
+      list.innerHTML = '';
+      siteData.products.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-card rounded-[24px] p-3 border border-line/80 shadow-[0_6px_20px_rgba(59,40,32,0.03)] space-y-3';
+        card.innerHTML = `
+          <div class="rounded-[18px] overflow-hidden bg-sand aspect-[4/3]">
+            <img src="${item.image}" onerror="this.src='https://placehold.co/600x450/F2EBE1/7A1F4B?text=Handmade+Crochet'" alt="${item.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="px-1.5 pb-1 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-serif text-[22px] font-semibold text-espresso leading-tight">${item.name}</h3>
+              <span class="text-[11.5px] px-2.5 py-1 rounded-full bg-sand text-muted shrink-0">${item.price}</span>
+            </div>
+            <p class="text-[13px] text-muted leading-relaxed">${item.description}</p>
+            <button onclick="enquireAbout('${item.name.replace(/'/g, "\\'")}')"
+                    class="mt-1 inline-flex items-center gap-1 text-[13px] font-medium text-maroon hover:underline underline-offset-4">
+              Ask about this piece &rarr;
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      // Enquire Page & Dropdowns
+      document.getElementById('enquire-title').textContent = siteData.enquire.title;
+      document.getElementById('enquire-subtitle').textContent = siteData.enquire.subtitle;
+      document.getElementById('enquire-note').textContent = siteData.enquire.note;
+
+      const pieceSelect = document.getElementById('enq-piece');
+      pieceSelect.innerHTML = siteData.products.map(p => `<option value="${p.name}">${p.name}</option>`).join('') +
+                              `<option value="A custom idea">A custom idea</option>`;
+
+      document.getElementById('enq-color').innerHTML = siteData.colorOptions.map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('enq-size').innerHTML = siteData.sizeOptions.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      // About Page
+      document.getElementById('about-title').textContent = siteData.about.title;
+      document.getElementById('about-loc').textContent = siteData.location;
+      document.getElementById('about-p1').textContent = siteData.about.paragraph1;
+      document.getElementById('about-p2').textContent = siteData.about.paragraph2;
+      document.getElementById('about-p3').textContent = siteData.about.paragraph3;
+      document.getElementById('about-footer-copy').textContent = siteData.about.footerCopy;
+    }
+
+    // Pre-fill enquiry form when tapping a creation
+    function enquireAbout(pieceName) {
+      navigate('enquire');
+      setTimeout(() => {
+        const select = document.getElementById('enq-piece');
+        if ([...select.options].some(o => o.value === pieceName)) {
+          select.value = pieceName;
+        }
+      }, 250);
+    }
+
+    // Copy message using execCommand for iframe safety & open Instagram DM
+    function handleEnquirySubmit(e) {
+      e.preventDefault();
+      const piece = document.getElementById('enq-piece').value;
+      const color = document.getElementById('enq-color').value;
+      const size = document.getElementById('enq-size').value;
+      const name = document.getElementById('enq-name').value.trim();
+      const note = document.getElementById('enq-note').value.trim();
+
+      let msg = `Hi ${siteData.brandName}! I'd love to enquire about:\n`;
+      msg += `• Piece: ${piece}\n`;
+      msg += `• Color: ${color}\n`;
+      msg += `• Size: ${size}\n`;
+      if (name) msg += `• Name: ${name}\n`;
+      if (note) msg += `• Note: ${note}\n`;
+      msg += `\nPlease let me know the details and availability. Thank you!`;
+
+      // Copy to clipboard
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+
+      showToast('Message copied! Opening Instagram DM...');
+      const cleanHandle = (siteData.instagramHandle || 'thecolourfulhooks').replace('@', '').trim();
+      setTimeout(() => {
+        window.open(`https://ig.me/m/${cleanHandle}`, '_blank', 'noopener');
+      }, 650);
+    }
+
+    // ==================== HIDDEN ADMIN LOGIC ====================
+    function handleSecretTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1800);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminAuth();
+      }
+    }
+
+    // Desktop shortcut: Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminAuth();
+      }
+    });
+
+    function openAdminAuth() {
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-auth-error').classList.add('hidden');
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+      document.getElementById('admin-auth-modal').classList.add('flex');
+      setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+    }
+
+    function closeAdminAuth() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+      document.getElementById('admin-auth-modal').classList.remove('flex');
+    }
+
+    function verifyAdminPass() {
+      const entered = document.getElementById('admin-pass-input').value;
+      if (entered === siteData.adminPasscode) {
+        closeAdminAuth();
+        openAdminPanel();
+      } else {
+        document.getElementById('admin-auth-error').classList.remove('hidden');
+      }
+    }
+
+    function openAdminPanel() {
+      // Populate Page Text fields
+      document.getElementById('ed-home-eyebrow').value = siteData.home.eyebrow;
+      document.getElementById('ed-home-headline').value = siteData.home.headline;
+      document.getElementById('ed-home-intro').value = siteData.home.intro;
+      document.getElementById('ed-home-highlight-title').value = siteData.home.highlightTitle;
+      document.getElementById('ed-home-highlight-text').value = siteData.home.highlightText;
+      document.getElementById('ed-creations-title').value = siteData.creations.title;
+      document.getElementById('ed-creations-subtitle').value = siteData.creations.subtitle;
+      document.getElementById('ed-enquire-title').value = siteData.enquire.title;
+      document.getElementById('ed-enquire-subtitle').value = siteData.enquire.subtitle;
+      document.getElementById('ed-enquire-note').value = siteData.enquire.note;
+      document.getElementById('ed-about-title').value = siteData.about.title;
+      document.getElementById('ed-about-p1').value = siteData.about.paragraph1;
+      document.getElementById('ed-about-p2').value = siteData.about.paragraph2;
+      document.getElementById('ed-about-p3').value = siteData.about.paragraph3;
+
+      // Populate Settings fields
+      document.getElementById('ed-brand').value = siteData.brandName;
+      document.getElementById('ed-location').value = siteData.location;
+      document.getElementById('ed-handle').value = siteData.instagramHandle;
+      document.getElementById('ed-passcode').value = siteData.adminPasscode;
+
+      renderAdminProducts();
+      document.getElementById('admin-panel').classList.remove('hidden');
+      document.getElementById('admin-panel').classList.add('flex');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('flex');
+    }
+
+    function switchAdminTab(tabName) {
+      ['text', 'products', 'settings'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.atab-btn').forEach(btn => {
+        if (btn.dataset.atab === tabName) {
+          btn.classList.add('bg-card', 'text-espresso', 'shadow-sm');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-card', 'text-espresso', 'shadow-sm');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
+
+    function saveTextEdits() {
+      siteData.home.eyebrow = document.getElementById('ed-home-eyebrow').value;
+      siteData.home.headline = document.getElementById('ed-home-headline').value;
+      siteData.home.intro = document.getElementById('ed-home-intro').value;
+      siteData.home.highlightTitle = document.getElementById('ed-home-highlight-title').value;
+      siteData.home.highlightText = document.getElementById('ed-home-highlight-text').value;
+      siteData.creations.title = document.getElementById('ed-creations-title').value;
+      siteData.creations.subtitle = document.getElementById('ed-creations-subtitle').value;
+      siteData.enquire.title = document.getElementById('ed-enquire-title').value;
+      siteData.enquire.subtitle = document.getElementById('ed-enquire-subtitle').value;
+      siteData.enquire.note = document.getElementById('ed-enquire-note').value;
+      siteData.about.title = document.getElementById('ed-about-title').value;
+      siteData.about.paragraph1 = document.getElementById('ed-about-p1').value;
+      siteData.about.paragraph2 = document.getElementById('ed-about-p2').value;
+      siteData.about.paragraph3 = document.getElementById('ed-about-p3').value;
+      renderSite();
+      showToast('Page text updated!');
+    }
+
+    function saveSettingsEdits() {
+      siteData.brandName = document.getElementById('ed-brand').value.trim() || 'The Colourful Hooks';
+      siteData.location = document.getElementById('ed-location').value.trim();
+      siteData.instagramHandle = document.getElementById('ed-handle').value.replace('@', '').trim();
+      siteData.adminPasscode = document.getElementById('ed-passcode').value.trim() || 'hooks2027';
+      renderSite();
+      showToast('Settings applied!');
+    }
+
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-products-list');
+      container.innerHTML = '';
+      siteData.products.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-card rounded-[22px] p-4 border border-line space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-medium text-muted">Creation #${idx + 1}</span>
+            <button onclick="deleteProduct(${idx})" class="text-[12px] text-maroon hover:underline">Remove</button>
+          </div>
+          <input class="soft-input" value="${p.name}" oninput="updateProduct(${idx}, 'name', this.value)" placeholder="Name" />
+          <input class="soft-input" value="${p.price}" oninput="updateProduct(${idx}, 'price', this.value)" placeholder="Price / Note (e.g., Made to order)" />
+          <input class="soft-input" value="${p.image}" oninput="updateProduct(${idx}, 'image', this.value)" placeholder="Image URL" />
+          <textarea rows="2" class="soft-input resize-none" oninput="updateProduct(${idx}, 'description', this.value)" placeholder="Short description">${p.description}</textarea>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateProduct(idx, field, val) {
+      siteData.products[idx][field] = val;
+      renderSite();
+    }
+
+    function addNewProduct() {
+      siteData.products.push({
+        id: 'p' + Date.now(),
+        name: 'New Crochet Piece',
+        category: 'Handmade',
+        price: 'Made to order',
+        description: 'Handcrafted with care in custom colors.',
+        image: 'https://placehold.co/600x480/F2EBE1/7A1F4B?text=New+Creation'
+      });
+      renderAdminProducts();
+      renderSite();
+      showToast('Added new creation');
+    }
+
+    function deleteProduct(idx) {
+      siteData.products.splice(idx, 1);
+      renderAdminProducts();
+      renderSite();
+      showToast('Removed creation');
+    }
+
+    // Export updated single-file HTML for GitHub
+    function exportUpdatedHTML() {
+      // Save latest data into the embedded <script id="site-data"> tag
+      const clone = document.documentElement.cloneNode(true);
+      const dataScript = clone.querySelector('#site-data');
+      if (dataScript) {
+        dataScript.textContent = '\n' + JSON.stringify(siteData, null, 2) + '\n  ';
+      }
+      // Make sure admin panel & auth modal are closed in exported file
+      const panel = clone.querySelector('#admin-panel');
+      if (panel) { panel.classList.add('hidden'); panel.classList.remove('flex'); }
+      const auth = clone.querySelector('#admin-auth-modal');
+      if (auth) { auth.classList.add('hidden'); auth.classList.remove('flex'); }
+
+      const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOutput], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded updated index.html!');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSiteData();
+      renderSite();
+    });
+  </script>
+</body>
+</html>
